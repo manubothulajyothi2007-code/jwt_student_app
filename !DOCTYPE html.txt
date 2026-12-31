@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>TO DO APPLICATION</title>
+    </head>
+    <body>
+        <h2>MY TO DO LIST</h2>
+        <input type = "text" id ="task" name = "task" placeholder = "Enter a task">
+	<button id="addBtn">Add Task</button>
+	<ul id="taskList"></ul>
+	<script>
+		const input = document.getElementById("task");
+		const button = document.getElementById("addBtn");
+		const list = document.getElementById("taskList");
+		button.addEventListener("click",function(){
+			const task = input.value.trim();
+			if(task===""){
+				alert("Please enter a task");
+				return;
+			}
+			const li = document.createElement("li");
+			const span = document.createElement("span");
+			span.textContent = task;
+			const deleteBtn = document.createElement("button");
+			deleteBtn.textContent = "Delete";
+			deleteBtn.addEventListener("click",function(){
+				li.remove();
+			});
+			li.appendChild(span);
+			li.appendChild(deleteBtn);
+			list.appendChild(li);
+			input.value = "";
+		});
+	</script>
+    </body>
+</html>
